@@ -1,0 +1,70 @@
+
+{
+  "project_info": {
+    "project_number": "463086200219",
+    "firebase_url": "https://fekku-d90f7-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "fekku-d90f7",
+    "storage_bucket": "fekku-d90f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463086200219:android:3c3767c7c151f704c2ed3e",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "463086200219-nj5vvk9f1s50apdffhl38e51v7ah4sgc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANgInTfLxo7z5siiRha9Xy8oVI9l8QX_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "463086200219-nj5vvk9f1s50apdffhl38e51v7ah4sgc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463086200219:android:5f94fcc5f7a7a7ecc2ed3e",
+        "android_client_info": {
+          "package_name": "com.rlvnexus.fekku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "463086200219-nj5vvk9f1s50apdffhl38e51v7ah4sgc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANgInTfLxo7z5siiRha9Xy8oVI9l8QX_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "463086200219-nj5vvk9f1s50apdffhl38e51v7ah4sgc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
