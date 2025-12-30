@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/auth/login_screen.dart';
-import 'package:myapp/screens/home_screen.dart';
+import 'package:rank_rusher/auth/login_screen.dart';
+import 'package:rank_rusher/screens/home_screen.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});

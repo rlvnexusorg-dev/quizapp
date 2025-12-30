@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:rank_rusher/screens/home_screen.dart';
 import 'firebase_options.dart';
-import 'package:myapp/screens/splash_screen.dart';
 
 // 1. New, robust Firebase Initialization function
 Future<FirebaseApp> _initializeFirebase() async {
@@ -94,7 +94,7 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primarySeedColor = Colors.deepPurple;
+    const Color primarySeedColor = Colors.blueAccent;
 
     final ThemeData lightTheme = ThemeData(
       useMaterial3: true,
@@ -123,11 +123,11 @@ class MainApp extends StatelessWidget {
     return Consumer<ThemeProvider>(
       builder: (context, themeProvider, child) {
         return MaterialApp(
-          title: 'Flutter Firebase App',
+          title: 'Rank Rusher',
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: themeProvider.themeMode,
-          home: const SplashScreen(),
+          home: const HomeScreen(),
           debugShowCheckedModeBanner: false,
         );
       },

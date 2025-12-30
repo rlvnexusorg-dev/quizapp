@@ -1,32 +1,24 @@
-# Quiz App Blueprint
+# Rank Rusher Blueprint
 
 ## Overview
 
-A simple quiz application built with Flutter and Firebase. The app includes user authentication (login and sign up), a splash screen, a home screen, and a quiz screen.
+Rank Rusher is a Flutter application that displays a real-time leaderboard. The app is designed to be visually appealing and intuitive, with a focus on providing a seamless user experience.
 
-## Features
+## Style, Design, and Features (v1)
 
-* **User Authentication:** Users can create an account and log in using Firebase Authentication.
-* **Splash Screen:** A simple splash screen is displayed when the app starts.
-* **Home Screen:** After logging in, users are taken to a home screen where they can start a quiz.
-* **Quiz Screen:** A multiple-choice quiz with a few sample questions.
-* **Score Tracking:** The app keeps track of the user's score and displays it at the end of the quiz.
-
-## Project Structure
-
-```
-lib
-├── auth
-│   ├── login_screen.dart
-│   └── signup_screen.dart
-├── screens
-│   ├── home_screen.dart
-│   ├── quiz_screen.dart
-│   └── splash_screen.dart
-└── main.dart
-```
+*   **Branding:** The application is named "Rank Rusher" with the package name `com.rlv.nexus.rank_rusher`.
+*   **Theme:** A modern, visually appealing theme will be implemented using Material Design 3 principles. The theme will support both light and dark modes.
+*   **Leaderboard:** The main screen will feature a real-time leaderboard. The leaderboard will display a list of players, their ranks, and their scores.
+*   **Navigation:** A simple and intuitive navigation system will be implemented to allow users to easily navigate the app.
 
 ## Current Plan
 
-* Modify `lib/main.dart` to initialize Firebase and launch the splash screen.
-* Create `firebase_options.dart` for Firebase configuration.
+1.  **Enhance the Visual Design:**
+    *   Add the `google_fonts` package for custom typography.
+    *   Update the theme in `lib/main.dart` to use `google_fonts` and a more vibrant color scheme.
+    *   Create a textured background for the app.
+    *   Redesign the `LeaderboardScreen` to be more visually appealing.
+    *   Use `Card` widgets for leaderboard items to create a "lifted" effect.
+    *   Add placeholder avatars for each player.
+    *   Improve the layout of leaderboard items with better spacing and iconography.
+2.  **Connect to Firebase:** In the next phase, we will connect the leaderboard to a real-time database like Firebase.

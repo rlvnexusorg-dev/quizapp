@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:myapp/auth/auth_gate.dart';
+import 'package:rank_rusher/auth/auth_gate.dart';
 import 'package:lottie/lottie.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -151,22 +151,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                               child: Column(
                                 children: [
                                   Text(
-                                    'EduLearn',
+                                    'Rank Rusher',
                                     style: GoogleFonts.poppins(
                                       fontSize: 42,
                                       fontWeight: FontWeight.w800,
                                       color: const Color(0xFF333333),
                                       letterSpacing: -0.5,
                                       height: 1,
-                                    ),
-                                  ),
-                                  Text(
-                                    'PRO',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
-                                      color: const Color(0xFF6C63FF),
-                                      letterSpacing: 3,
                                     ),
                                   ),
                                 ],

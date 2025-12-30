@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:myapp/auth/login_screen.dart';
-import 'package:myapp/screens/quiz_screen.dart';
+import 'package:rank_rusher/auth/login_screen.dart';
+import 'package:rank_rusher/screens/course_detail_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,17 +25,18 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               backgroundColor: Colors.white,
               radius: 18,
-              child: Icon(Icons.school, color: Colors.deepPurple, size: 20),
+              child: Image.asset('assets/images/logo.png'),
             ),
             const SizedBox(width: 12),
             Text(
-              'EduLearn Pro',
+              'Rank Rusher',
               style: GoogleFonts.poppins(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
+                color: Colors.black,
               ),
             ),
           ],
@@ -134,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Featured Quizzes',
+                    'Featured Courses',
                     style: GoogleFonts.poppins(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -154,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            _buildQuizzesList(),
+            _buildCoursesList(),
             _buildRecentActivity(),
             const SizedBox(height: 80),
           ],
@@ -264,10 +265,10 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisSpacing: 15,
         mainAxisSpacing: 15,
         children: [
-          _statCard('Total Quizzes', '12', Icons.quiz, Colors.deepPurple),
-          _statCard('Completed', '8', Icons.check_circle, Colors.green),
+          _statCard('Total Courses', '4', Icons.school, Colors.deepPurple),
+          _statCard('Completed', '1', Icons.check_circle, Colors.green),
           _statCard('Avg. Score', '85%', Icons.assessment, Colors.orange),
-          _statCard('Streak Days', '7', Icons.local_fire_department, Colors.red),
+          _statCard('In Progress', '3', Icons.local_fire_department, Colors.red),
         ],
       ),
     );
@@ -306,7 +307,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(
                   value,
                   style: GoogleFonts.poppins(
-                    fontSize: 18, 
+                    fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: Colors.black87,
                   ),
@@ -327,159 +328,131 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildQuizzesList() {
-    return StreamBuilder<QuerySnapshot>(
-      stream: _firestore.collection('quizzes').snapshots(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(
-            child: CircularProgressIndicator(color: Colors.deepPurple),
-          );
-        }
+  Widget _buildCoursesList() {
+    return SizedBox(
+      height: 280,
+      child: StreamBuilder<QuerySnapshot>(
+          stream: _firestore.collection('courses').snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                  child: CircularProgressIndicator(color: Colors.deepPurple));
+            }
 
-        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-          return Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Icon(Icons.quiz_outlined, size: 60, color: Colors.grey[400]),
-                const SizedBox(height: 10),
-                Text(
-                  'No quizzes available yet',
-                  style: GoogleFonts.poppins(
-                    color: Colors.grey[600],
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
+            if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+              return const Center(child: Text('No courses available yet.'));
+            }
 
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 15,
-            mainAxisSpacing: 15,
-            childAspectRatio: 0.8,
-          ),
-          itemCount: snapshot.data!.docs.length,
-          itemBuilder: (context, index) {
-            DocumentSnapshot course = snapshot.data!.docs[index];
-            return _buildModernQuizCard(course);
-          },
-        );
-      },
+            return ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: snapshot.data!.docs.length,
+              itemBuilder: (context, index) {
+                final course = snapshot.data!.docs[index].data()
+                    as Map<String, dynamic>;
+                return _buildCourseCard(course);
+              },
+            );
+          }),
     );
   }
 
-  Widget _buildModernQuizCard(DocumentSnapshot course) {
-  final data = course.data() as Map<String, dynamic>?;
+  Widget _buildCourseCard(Map<String, dynamic> course) {
+    final subjects = (course['subjects'] as List<dynamic>? ?? []);
 
-  final title = data?['title'] as String? ?? 'No Title';
-  final imageUrl = data?['imageUrl'] as String?;
-  final questionCount = data?['questionCount'] as int? ?? 10;
-  final difficulty = data?['difficulty'] as String? ?? 'Beginner';
-  final questions = (data?['questions'] as List<dynamic>?)?.map((q) => q as Map<String, dynamic>).toList() ?? [];
-
-  return GestureDetector(
-    onTap: () {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => QuizScreen(
-            questions: questions,
-            quizTitle: title,
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => CourseDetailScreen(course: course),
           ),
+        );
+      },
+      child: Container(
+        width: 220,
+        margin: const EdgeInsets.only(right: 15),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 10,
+              offset: Offset(0, 5),
+            )
+          ],
         ),
-      );
-    },
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              image: imageUrl != null
-                  ? DecorationImage(
-                      image: NetworkImage(imageUrl),
-                      fit: BoxFit.cover,
-                    )
-                  : null,
-              color: Colors.deepPurple[100],
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.black.withOpacity(0.7), Colors.transparent, Colors.black.withOpacity(0.8)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              child: Image.network(
+                course['imageUrl'] ?? '',
+                height: 140,
+                width: double.infinity,
+                fit: BoxFit.cover,
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+            Padding(
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    course['title'] ?? 'No Title',
+                    style: GoogleFonts.poppins(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: _getDifficultyColor(difficulty).withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Text(
-                        difficulty,
+                  const SizedBox(height: 5),
+                  Text(
+                    '${subjects.length} Subjects',
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      color: Colors.grey[600],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      const Icon(Icons.star, color: Colors.amber, size: 18),
+                      const SizedBox(width: 5),
+                      Text(
+                        course['rating']?.toString() ?? 'N/A',
                         style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ),
-                    Row(
-                      children: [
-                        const Icon(Icons.help_outline, color: Colors.white, size: 16),
-                        const SizedBox(width: 4),
-                        Text(
-                          '$questionCount',
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Colors.deepPurple,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Text(
+                          'View',
                           style: GoogleFonts.poppins(
                             color: Colors.white,
-                            fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 
   Color _getDifficultyColor(String difficulty) {
     switch (difficulty.toLowerCase()) {
@@ -524,11 +497,14 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.all(15),
             child: Column(
               children: [
-                _activityItem('Completed "Flutter Basics"', 'Just now', Icons.check_circle, Colors.green),
+                _activityItem('Completed "Flutter Basics"', 'Just now',
+                    Icons.check_circle, Colors.green),
                 const Divider(),
-                _activityItem('Started "Dart Advanced"', '2 hours ago', Icons.play_circle_fill, Colors.blue),
+                _activityItem('Started "Dart Advanced"', '2 hours ago',
+                    Icons.play_circle_fill, Colors.blue),
                 const Divider(),
-                _activityItem('Achieved Quiz Master Badge', '1 day ago', Icons.emoji_events, Colors.amber),
+                _activityItem('Achieved Quiz Master Badge', '1 day ago',
+                    Icons.emoji_events, Colors.amber),
               ],
             ),
           ),
@@ -653,7 +629,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               children: [
                 Text(
-                  'EduLearn Pro v2.0',
+                  'Rank Rusher',
                   style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 5),
@@ -661,7 +637,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   '© 2025 RLV Nexus',
                   style: GoogleFonts.poppins(
                     fontSize: 10,
-                    color: Colors.grey[400],
+                    color: const Color.fromARGB(255, 21, 21, 21),
                   ),
                 ),
               ],
@@ -672,7 +648,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _drawerMenuItem(IconData icon, String title, VoidCallback onTap, {bool isLogout = false}) {
+  Widget _drawerMenuItem(IconData icon, String title, VoidCallback onTap,
+      {bool isLogout = false}) {
     return ListTile(
       leading: Icon(
         icon,
@@ -731,10 +708,12 @@ class _HomeScreenState extends State<HomeScreen> {
       leading: CircleAvatar(
         radius: 20,
         backgroundColor: Colors.deepPurple[100],
-        child: const Icon(Icons.notifications, size: 18, color: Colors.deepPurple),
+        child:
+            const Icon(Icons.notifications, size: 18, color: Colors.deepPurple),
       ),
       title: Text(text, style: GoogleFonts.poppins(fontSize: 14)),
-      subtitle: Text(time, style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
+      subtitle:
+          Text(time, style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
     );
   }
 
@@ -757,8 +736,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   return ListTile(
                     leading: CircleAvatar(
                       radius: 25,
-                      backgroundImage: user.photoURL != null ? NetworkImage(user.photoURL!) : null,
-                      child: user.photoURL == null ? const Icon(Icons.person, size: 25) : null,
+                      backgroundImage:
+                          user.photoURL != null ? NetworkImage(user.photoURL!) : null,
+                      child: user.photoURL == null
+                          ? const Icon(Icons.person, size: 25)
+                          : null,
                     ),
                     title: Text(
                       user.displayName ?? user.email!.split('@')[0],
